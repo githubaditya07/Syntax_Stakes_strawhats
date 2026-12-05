@@ -1136,6 +1136,32 @@
       }
     },
 
+    setExpression: function (expr) {
+      const key = String(expr || "HAPPY").trim().toUpperCase();
+      const aliasMap = {
+        HAPPY: "HAPPY",
+        CONFIDENT: "HAPPY",
+        BORED: "BORED",
+        TIRED: "BORED",
+        MISSED: "MISSED YOU",
+        "MISSED YOU": "MISSED YOU",
+        SURPRISED: "MISSED YOU",
+        ANNOYED: "ANNOYED",
+        ANGRY: "ANNOYED",
+        NEUTRAL: "NEUTRAL",
+        DEADPAN: "NEUTRAL",
+        SAD: "SAD",
+        SCARED: "SCARED",
+        TRAPPED: "SCARED",
+        SMUG: "SMUG"
+      };
+      this.setMood(aliasMap[key] || "HAPPY");
+    },
+
+    setMoodState: function (moodState) {
+      this.setExpression(moodState);
+    },
+
     resetIdleTimer: function () {
       if (this.idleTimeout) {
         clearTimeout(this.idleTimeout);
@@ -1399,6 +1425,7 @@
   };
 
   window.MASCOT = MASCOT;
+  window.QueenHexoria = MASCOT;
 
   // ==================== 6B. TIME MACHINE (DROP 4/8) ====================
 
