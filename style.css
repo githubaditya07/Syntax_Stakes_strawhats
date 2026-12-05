@@ -148,17 +148,13 @@ body.era-2077 .site-bg-image-2077 {
 .site-bg-video-scrim {
   position: absolute;
   inset: 0;
-  transition: background 0.35s ease;
+  background: transparent !important;
+  pointer-events: none;
 }
 
-body.theme-landing .site-bg-video-scrim {
-  background:
-    radial-gradient(circle at 54% 48%, rgba(243, 243, 245, 0.22) 0%, rgba(243, 243, 245, 0.72) 52%, rgba(243, 243, 245, 0.86) 100%);
-}
-
+body.theme-landing .site-bg-video-scrim,
 body.theme-arena .site-bg-video-scrim {
-  background:
-    radial-gradient(circle at 50% 25%, rgba(15, 17, 21, 0.58) 0%, rgba(15, 17, 21, 0.82) 70%, rgba(10, 12, 16, 0.92) 100%);
+  background: transparent !important;
 }
 
 /* ==================== ADAPTIVE WEBSITE LOGO ==================== */
@@ -340,6 +336,12 @@ body.theme-arena .wordmark-fest {
 
 .hero-copy {
   animation: fade-slide-up 0.65s ease-out;
+  padding: 26px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 22px 48px rgba(17, 24, 39, 0.22);
 }
 
 .hero-eyebrow {
@@ -1621,26 +1623,79 @@ body.theme-arena .wordmark-fest {
 }
 
 .oval-felt-table {
-  padding: 14px;
-  border-radius: 160px / 95px;
-  background: linear-gradient(180deg, #3b2314 0%, #23140b 100%);
-  border: 4px solid #52331f;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 2px 10px rgba(255, 255, 255, 0.15);
-  margin-bottom: 14px;
+  padding: 22px;
+  border-radius: 190px / 110px;
+  background: linear-gradient(155deg, #5c2e16 0%, #2b1307 52%, #170903 100%);
+  border: 4px solid #6b381b;
+  box-shadow:
+    inset 0 0 0 11px #141110,
+    inset 0 0 0 13px rgba(245, 158, 11, 0.38),
+    inset 0 10px 22px rgba(255, 255, 255, 0.14),
+    0 32px 72px rgba(0, 0, 0, 0.85);
+  margin-bottom: 16px;
 }
 
 .felt-stitched-border {
   position: relative;
-  min-height: 410px;
-  padding: 22px 26px;
-  border-radius: 146px / 84px;
-  background: radial-gradient(ellipse at center, var(--felt-green) 0%, var(--felt-deep) 92%);
-  border: 2px dashed rgba(255, 255, 255, 0.24);
+  min-height: 430px;
+  padding: 22px 30px;
+  border-radius: 165px / 96px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at 50% 30%, #1d7340 0%, #12522c 48%, #083219 86%, #041d0e 100%);
+  border: 2px dashed rgba(253, 230, 138, 0.38);
+  box-shadow:
+    inset 0 14px 36px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 8px rgba(4, 29, 14, 0.45);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
   overflow: hidden;
+}
+
+.dealer-chip-tray {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px 5px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #27272a, #09090b);
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85), 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.tray-stack {
+  width: 24px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 -3px 0 rgba(0, 0, 0, 0.4),
+    0 -6px 0 currentColor,
+    0 -9px 0 rgba(0, 0, 0, 0.4);
+}
+
+.tray-stack.chip-red { background: #dc2626; color: #b91c1c; }
+.tray-stack.chip-black { background: #18181b; color: #27272a; }
+.tray-stack.chip-gold { background: #f59e0b; color: #d97706; }
+.tray-stack.chip-emerald { background: #10b981; color: #059669; }
+
+.felt-arc-inscription {
+  margin-bottom: 4px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: rgba(253, 230, 138, 0.65);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 
 .felt-watermark {
@@ -1725,12 +1780,14 @@ body.theme-arena .wordmark-fest {
 .pot-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
+  gap: 10px;
+  padding: 8px 20px;
   border-radius: 999px;
-  background: rgba(15, 17, 21, 0.72);
-  border: 1px solid rgba(245, 158, 11, 0.48);
-  font-size: 0.78rem;
+  background: radial-gradient(circle at center, rgba(15, 17, 21, 0.85), rgba(5, 46, 22, 0.92));
+  border: 2px solid rgba(245, 158, 11, 0.72);
+  box-shadow: 0 0 0 4px rgba(253, 230, 138, 0.14), 0 8px 18px rgba(0, 0, 0, 0.45);
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--accent-gold-soft);
 }
 
@@ -1772,17 +1829,21 @@ body.theme-arena .wordmark-fest {
 }
 
 .die-3d {
-  width: 58px;
-  height: 58px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #ffffff, #e5e7eb);
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 60%, #cbd5e1 100%);
+  border: 1px solid #ffffff;
   color: #111827;
-  font-size: 1.65rem;
+  font-size: 1.8rem;
   font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45), inset 0 -3px 0 #d1d5db;
+  box-shadow:
+    0 14px 24px rgba(0, 0, 0, 0.55),
+    inset 0 2px 3px #ffffff,
+    inset 0 -5px 0 #94a3b8;
 }
 
 .dice-total-pill {
@@ -1794,18 +1855,20 @@ body.theme-arena .wordmark-fest {
 }
 
 .coin-3d {
-  width: 78px;
-  height: 78px;
+  width: 86px;
+  height: 86px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b 65%, #b45309 100%);
-  border: 4px solid #fef3c7;
+  background: radial-gradient(circle at 30% 28%, #fef3c7 0%, #f59e0b 58%, #92400e 100%);
+  border: 5px dashed #fef3c7;
   color: #111827;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 4px rgba(146, 64, 14, 0.45);
 }
 
 .felt-outcome-text {
@@ -1857,13 +1920,13 @@ body.theme-arena .wordmark-fest {
 }
 
 .felt-card-item {
-  width: 58px;
-  height: 82px;
-  border-radius: 8px;
-  padding: 5px;
-  background: linear-gradient(160deg, #ffffff, #f3f4f6);
-  border: 1px solid rgba(0, 0, 0, 0.25);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+  width: 68px;
+  height: 96px;
+  border-radius: 9px;
+  padding: 6px;
+  background: linear-gradient(160deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
+  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(245, 158, 11, 0.18);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -3282,9 +3345,7 @@ body.era-1999 .site-bg-video-wrap {
 }
 
 body.era-1999 .site-bg-video-scrim {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 51, 0.32) 0%, rgba(0, 0, 51, 0.18) 50%, rgba(0, 0, 51, 0.42) 100%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 3px) !important;
+  background: transparent !important;
 }
 
 body.era-1999 .era-1999-bar {
@@ -3391,13 +3452,11 @@ body.era-2010 .site-bg-video-main {
 }
 
 body.era-2010.theme-landing .site-bg-video-scrim {
-  background:
-    radial-gradient(circle at 55% 42%, rgba(255, 255, 255, 0.08) 0%, rgba(224, 242, 254, 0.34) 60%, rgba(186, 230, 253, 0.48) 100%) !important;
+  background: transparent !important;
 }
 
 body.era-2010.theme-arena .site-bg-video-scrim {
-  background:
-    radial-gradient(circle at 50% 30%, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.48) 70%, rgba(15, 23, 42, 0.62) 100%) !important;
+  background: transparent !important;
 }
 
 body.era-2010.theme-landing .hero-copy {
@@ -3496,9 +3555,7 @@ body.era-2077::after {
 }
 
 body.era-2077 .site-bg-video-scrim {
-  background:
-    radial-gradient(circle at 55% 42%, rgba(4, 5, 10, 0.24) 0%, rgba(4, 5, 10, 0.56) 58%, rgba(4, 5, 10, 0.78) 100%),
-    linear-gradient(180deg, rgba(0, 240, 255, 0.06) 0%, rgba(255, 0, 85, 0.08) 100%) !important;
+  background: transparent !important;
 }
 
 body.era-2077 .landing-nav,
